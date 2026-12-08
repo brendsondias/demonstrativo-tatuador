@@ -664,6 +664,99 @@ const NEGOCIO = {
     aplicarModo();
     pc.addEventListener('change', aplicarModo);
   })();
+  // ---------- Tatuador: foto + resumo; mouse em cima ou rolagem mostra os trabalhos ----------
+  // PC: a seção fica presa na tela. O primeiro trecho da rolagem mostra a foto e o resumo;
+  // depois a foto encolhe e cada trecho mostra os 5 trabalhos de um estilo.
+  // Passar o mouse em cima também abre; passar o mouse num estilo troca as fotos.
+  // Celular e tablet: estilos em abas e fotos que deslizam para o lado.
+  (() => {
+    const secao = $('#tatuador');
+    const tat = $('#tat');
+    if (!secao || !tat) return;
+    const temas = $$('.tat__tema', tat);
+    const galerias = $$('.tat__galeria', tat);
+    const pcTat = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1001px)');
+    const TRECHO = 0.6;                      // quanto de tela rolar para cada estilo
+    const SEGMENTOS = temas.length + 1;      // 1 trecho com o resumo + 1 por estilo
+    let atual = -1, mouseDentro = false, abertoRolagem = false, segAtual = -2;
+    let secTopo = 0, secH = 0;
+
+    const ativar = (i) => {
+      if (i === atual) return;
+      atual = i;
+      temas.forEach((t, k) => {
+        t.classList.toggle('ativo', k === i);
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      galerias.forEach((g, k) => {
+        const on = k === i;
+        g.classList.toggle('ativa', on);
+        g.inert = !on;
+        if (on) g.scrollLeft = 0;
+      });
+    };
+    const atualizar = () => tat.classList.toggle('aberta', pcTat.matches && (mouseDentro || abertoRolagem));
+    const fixa = () => secao.classList.contains('tat-fixa');
+    const irPara = (i) => {
+      const alvo = secTopo + ((i + 1.5) / SEGMENTOS) * (secH - M.vh);
+      window.scrollTo({ top: alvo, behavior: reduzido ? 'auto' : 'smooth' });
+    };
+
+    temas.forEach((t, i) => {
+      t.addEventListener('mouseenter', () => { if (pcTat.matches) ativar(i); });
+      t.addEventListener('click', () => {
+        ativar(i);
+        if (pcTat.matches) { if (fixa()) irPara(i); return; }
+        const barra = t.parentElement;   // celular: deixa a aba escolhida à vista
+        barra.scrollTo({ left: t.offsetLeft - (barra.clientWidth - t.offsetWidth) / 2, behavior: reduzido ? 'auto' : 'smooth' });
+      });
+      t.addEventListener('keydown', (e) => {
+        const passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!passo) return;
+        e.preventDefault();
+        const n = (i + passo + temas.length) % temas.length;
+        ativar(n);
+        temas[n].focus();
+      });
+    });
+    tat.addEventListener('mouseenter', () => { mouseDentro = true; atualizar(); });
+    tat.addEventListener('mouseleave', () => { mouseDentro = false; atualizar(); });
+    tat.addEventListener('focusin', () => { mouseDentro = true; atualizar(); });
+    tat.addEventListener('focusout', (e) => { if (!tat.contains(e.relatedTarget)) { mouseDentro = false; atualizar(); } });
+
+    medicoes.push({
+      escrever() {
+        segAtual = -2;
+        if (pcTat.matches && !reduzido) {
+          secao.classList.add('tat-fixa');
+          secao.style.height = Math.round(M.vh * (1 + SEGMENTOS * TRECHO)) + 'px';
+        } else {
+          secao.classList.remove('tat-fixa');
+          secao.style.height = '';
+          abertoRolagem = false;
+          atualizar();
+        }
+      },
+      depois() {
+        secTopo = secao.getBoundingClientRect().top + window.scrollY;
+        secH = secao.offsetHeight;
+      },
+    });
+    aoRolarLista.push((y) => {
+      if (!fixa()) return;
+      const p = (y - secTopo) / Math.max(1, secH - M.vh);
+      const seg = p < 0 ? -1 : Math.min(SEGMENTOS - 1, Math.floor(p * SEGMENTOS));
+      if (seg === segAtual) return;
+      segAtual = seg;
+      abertoRolagem = seg >= 1;
+      if (seg >= 1) ativar(seg - 1);
+      atualizar();
+    });
+    pcTat.addEventListener('change', agendarRemedir);
+    ativar(0);
+  })();
+
   const faqLista = $('.faq__lista.revelar');
   if (faqLista) {
     faqLista.classList.remove('revelar');
@@ -1131,7 +1224,7 @@ const NEGOCIO = {
     let mx = -100, my = -100, ax = -100, ay = -100, rafCursor = null;
     const luz = $('.luz');
     document.documentElement.classList.add('luz-ativa');
-    const alvoIlumina = '.pessoa, .depo__card, .vira__frente, .orc__form, .estilos__palco, .estilo, .faq details, .botao, .chip, .rodape__grid > div';
+    const alvoIlumina = '.pessoa, .tat__foto, .depo__card, .vira__frente, .orc__form, .estilos__palco, .estilo, .faq details, .botao, .chip, .rodape__grid > div';
     $$(alvoIlumina).forEach((el) => el.classList.add('iluminavel'));
     let iluminado = null;
     const seguir = () => {
@@ -1145,7 +1238,7 @@ const NEGOCIO = {
     };
     const textoCursor = $('.cursor__texto', cursor);
     const alvoLink = 'a, button, summary, .chip, label, .estilo, .pessoa, .depo__card, .sobre__textos li, .vira';
-    const alvoFoto = '.estilos__palco, .pessoa__foto, .estilo__det img';
+    const alvoFoto = '.estilos__palco, .pessoa__foto, .estilo__det img, .tat__foto, .tat__galeria img';
     const alvoTexto = 'input, textarea, select';
 
     window.addEventListener('pointermove', (e) => {

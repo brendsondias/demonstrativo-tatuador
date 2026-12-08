@@ -348,6 +348,15 @@
     ['Faz tatuagem de homenagem com retrato?', 'Do you do memorial portrait tattoos?', '¿Haces tatuajes de homenaje con retrato?'],
     ['Sim. Pode mandar a foto, a data ou a letra da pessoa e a arte é montada com você, com todo o cuidado.', 'Yes. Send the photo, the date or the person’s handwriting and the art is put together with you, with great care.', 'Sí. Puedes enviar la foto, la fecha o la letra de la persona y el arte se arma contigo, con todo el cuidado.'],
     ['É uma das minhas especialidades. Fala qual é o seu.', 'It’s one of my specialties. Tell me yours.', 'Es una de mis especialidades. Dime cuál es el tuyo.'],
+    // ----- seção do tatuador (nova) -----
+    ['Estilos que o Léo faz', 'Styles Léo tattoos', 'Estilos que hace Léo'],
+    ['Passe o mouse ou role para ver os trabalhos', 'Hover or scroll to see the work', 'Pasa el mouse o desliza para ver los trabajos'],
+    ['Trabalhos por estilo', 'Work by style', 'Trabajos por estilo'],
+    ['Tatuagem fine line', 'Fine line tattoo', 'Tatuaje fine line'],
+    ['Tatuagem realista', 'Realism tattoo', 'Tatuaje realista'],
+    ['Tatuagem geek', 'Geek tattoo', 'Tatuaje geek'],
+    ['Tatuagem colorida', 'Color tattoo', 'Tatuaje a color'],
+    ['Tatuagem de homenagem', 'Memorial tattoo', 'Tatuaje de homenaje'],
   ];
 
   // ----- partes do corpo (balões e corpo 3D) -----

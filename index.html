@@ -134,7 +134,7 @@
               <div class="estilo__det">
                 <div class="estilo__gaveta">
                   <p>Traço fino e delicado para frases, flores, símbolos e desenhos minimalistas.</p>
-                  <img src="assets/estilo-fineline.jpg" alt="Exemplo de tatuagem fine line" loading="lazy" width="600" height="800">
+                  <img src="assets/tatuagens/fineline-1.jpg" alt="Exemplo de tatuagem fine line" loading="lazy" width="720" height="960">
                 </div>
               </div>
             </li>
@@ -147,7 +147,7 @@
               <div class="estilo__det">
                 <div class="estilo__gaveta">
                   <p>Retratos e cenas com profundidade de foto, sombra por sombra.</p>
-                  <img src="assets/estilo-realismo.jpg" alt="Exemplo de tatuagem realista" loading="lazy" width="600" height="800">
+                  <img src="assets/tatuagens/realismo-1.jpg" alt="Exemplo de tatuagem realista" loading="lazy" width="720" height="960">
                 </div>
               </div>
             </li>
@@ -160,7 +160,7 @@
               <div class="estilo__det">
                 <div class="estilo__gaveta">
                   <p>Seu personagem, seu jogo, sua saga. Desenhado por quem também é fã.</p>
-                  <img src="assets/estilo-geek.jpg" alt="Exemplo de tatuagem geek" loading="lazy" width="600" height="800">
+                  <img src="assets/tatuagens/geek-1.jpg" alt="Exemplo de tatuagem geek" loading="lazy" width="720" height="960">
                 </div>
               </div>
             </li>
@@ -173,7 +173,7 @@
               <div class="estilo__det">
                 <div class="estilo__gaveta">
                   <p>Cor viva, saturada e que continua bonita depois de cicatrizada.</p>
-                  <img src="assets/estilo-colorido.jpg" alt="Exemplo de tatuagem colorida" loading="lazy" width="600" height="800">
+                  <img src="assets/tatuagens/colorido-1.jpg" alt="Exemplo de tatuagem colorida" loading="lazy" width="720" height="960">
                 </div>
               </div>
             </li>
@@ -186,18 +186,18 @@
               <div class="estilo__det">
                 <div class="estilo__gaveta">
                   <p>Um nome, uma data, um retrato. Para levar com você quem marcou a sua história.</p>
-                  <img src="assets/estilo-homenagem.jpg" alt="Exemplo de tatuagem de homenagem" loading="lazy" width="600" height="800">
+                  <img src="assets/tatuagens/homenagem-1.jpg" alt="Exemplo de tatuagem de homenagem" loading="lazy" width="720" height="960">
                 </div>
               </div>
             </li>
           </ol>
 
           <div class="estilos__palco" id="palcoEstilos" aria-hidden="true">
-            <img src="assets/estilo-fineline.jpg" alt="" class="ativo">
-            <img src="assets/estilo-realismo.jpg" alt="" loading="lazy">
-            <img src="assets/estilo-geek.jpg" alt="" loading="lazy">
-            <img src="assets/estilo-colorido.jpg" alt="" loading="lazy">
-            <img src="assets/estilo-homenagem.jpg" alt="" loading="lazy">
+            <img src="assets/tatuagens/fineline-1.jpg" alt="" class="ativo">
+            <img src="assets/tatuagens/realismo-1.jpg" alt="" loading="lazy">
+            <img src="assets/tatuagens/geek-1.jpg" alt="" loading="lazy">
+            <img src="assets/tatuagens/colorido-1.jpg" alt="" loading="lazy">
+            <img src="assets/tatuagens/homenagem-1.jpg" alt="" loading="lazy">
             <span class="estilos__selo">Arte do Léo</span>
           </div>
         </div>
@@ -302,55 +302,107 @@
      </div>
     </section>
 
-    <!-- TATUADOR (um só artista: no PC o painel já fica aberto ao lado do card) -->
-    <section class="secao equipe" id="tatuador" aria-labelledby="t-equipe">
+    <!-- TATUADOR: foto, resumo e estilos.
+         No PC, ao passar o mouse ou rolar a página, a foto encolhe e aparecem os estilos;
+         cada trecho da rolagem mostra 5 trabalhos de um estilo.
+         TROQUE: fotos em assets/tatuagens/ (fineline-1.jpg ... homenagem-5.jpg, 5 de cada estilo) -->
+    <section class="tat-secao" id="tatuador" aria-labelledby="t-equipe">
+     <div class="tat-palco">
       <img src="assets/fachada.jpg" alt="" class="equipe__fundo" loading="lazy" aria-hidden="true">
       <div class="container">
-        <header class="cabeca revelar">
+        <header class="cabeca tat__cabeca revelar">
           <h2 id="t-equipe">Quem vai <span class="vermelho">cuidar de você</span></h2>
         </header>
 
-        <div class="equipe__grid solo">
-          <article class="pessoa revelar">
-            <div class="pessoa__foto"><img src="assets/tatuador.jpg" alt="Léo Martins no estúdio" loading="lazy" width="356" height="458"></div>
-            <div class="pessoa__info">
-              <p class="pessoa__cargo">Tatuador e fundador</p>
-              <h3>Léo Martins</h3>
-              <p><span data-conta="10">10</span> anos de tatuagem, do traço fino ao realismo. Premiado <span data-conta="14">14</span> vezes em convenções e atende cada cliente do começo ao fim.</p>
-              <div class="pessoa__links">
-                <a href="https://www.instagram.com/leo.martins.ink/" target="_blank" rel="noopener noreferrer">@leo.martins.ink</a>
-                <a href="https://wa.me/NUMERO?text=Ol%C3%A1%2C%20L%C3%A9o!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </div>
+        <div class="tat" id="tat">
+          <div class="tat__perfil">
+            <div class="tat__foto"><img src="assets/tatuador.jpg" alt="Léo Martins no estúdio" loading="lazy" width="712" height="916"></div>
+            <div class="tat__mini" aria-hidden="true">
+              <p class="tat__cargo">Tatuador e fundador</p>
+              <p class="tat__nome-mini">Léo Martins</p>
             </div>
-          </article>
+          </div>
 
-          <!-- TROQUE: especialidades e fotos do tatuador -->
-          <div class="equipe__detalhe" aria-hidden="true">
-            <div class="detalhe" data-artista="0">
-              <div class="detalhe__esp">
-                <p class="detalhe__rotulo">Especialidades</p>
-                <ul>
-                  <li><b>01</b>Fine line</li>
-                  <li><b>02</b>Realismo</li>
-                  <li><b>03</b>Geek, anime e games</li>
-                  <li><b>04</b>Tattoo colorida</li>
-                  <li><b>05</b>Homenagens e retratos</li>
-                </ul>
-                <div class="detalhe__botoes">
-                  <a class="botao botao--cheio" href="https://www.instagram.com/leo.martins.ink/" target="_blank" rel="noopener noreferrer" tabindex="-1">Ver mais no Instagram</a>
-                  <a class="botao botao--fantasma" href="https://wa.me/NUMERO?text=Ol%C3%A1%2C%20L%C3%A9o!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer" tabindex="-1">Chamar no WhatsApp</a>
-                </div>
+          <div class="tat__lado">
+            <div class="tat__resumo">
+              <p class="tat__cargo">Tatuador e fundador</p>
+              <h3 class="tat__nome">Léo Martins</h3>
+              <p class="tat__bio"><span data-conta="10">10</span> anos de tatuagem, do traço fino ao realismo. Premiado <span data-conta="14">14</span> vezes em convenções e atende cada cliente do começo ao fim.</p>
+              <ul class="tat__tags" aria-label="Estilos que o Léo faz">
+                <li>Fine line</li>
+                <li>Realismo</li>
+                <li>Geek</li>
+                <li>Colorido</li>
+                <li>Homenagem</li>
+              </ul>
+              <div class="tat__botoes">
+                <a class="botao" href="https://wa.me/NUMERO?text=Ol%C3%A1%2C%20L%C3%A9o!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                <a class="botao botao--fantasma" href="https://www.instagram.com/leo.martins.ink/" target="_blank" rel="noopener noreferrer">@leo.martins.ink</a>
               </div>
-              <div class="detalhe__fotos">
-                <img src="assets/trabalhos/trabalho-1.jpg" alt="Trabalho 1 do Léo Martins" loading="lazy" width="600" height="900">
-                <img src="assets/trabalhos/trabalho-2.jpg" alt="Trabalho 2 do Léo Martins" loading="lazy" width="600" height="900">
-                <img src="assets/trabalhos/trabalho-3.jpg" alt="Trabalho 3 do Léo Martins" loading="lazy" width="600" height="900">
-                <img src="assets/trabalhos/trabalho-4.jpg" alt="Trabalho 4 do Léo Martins" loading="lazy" width="600" height="900">
+              <p class="tat__dica" aria-hidden="true"><i></i>Passe o mouse ou role para ver os trabalhos</p>
+            </div>
+
+            <div class="tat__painel">
+              <p class="tat__rotulo">Trabalhos por estilo</p>
+              <div class="tat__temas" role="tablist" aria-label="Trabalhos por estilo">
+              <button type="button" class="tat__tema ativo" role="tab" id="tab-fineline" aria-controls="gal-fineline" aria-selected="true">
+                <b>01</b><span>Fine line</span>
+              </button>
+              <button type="button" class="tat__tema" role="tab" id="tab-realismo" aria-controls="gal-realismo" aria-selected="false" tabindex="-1">
+                <b>02</b><span>Realismo</span>
+              </button>
+              <button type="button" class="tat__tema" role="tab" id="tab-geek" aria-controls="gal-geek" aria-selected="false" tabindex="-1">
+                <b>03</b><span>Geek</span>
+              </button>
+              <button type="button" class="tat__tema" role="tab" id="tab-colorido" aria-controls="gal-colorido" aria-selected="false" tabindex="-1">
+                <b>04</b><span>Colorido</span>
+              </button>
+              <button type="button" class="tat__tema" role="tab" id="tab-homenagem" aria-controls="gal-homenagem" aria-selected="false" tabindex="-1">
+                <b>05</b><span>Homenagem</span>
+              </button>
+              </div>
+              <div class="tat__galerias">
+              <div class="tat__galeria ativa" id="gal-fineline" role="tabpanel" aria-labelledby="tab-fineline">
+                <img src="assets/tatuagens/fineline-1.jpg" alt="Tatuagem fine line" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/fineline-2.jpg" alt="Tatuagem fine line" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/fineline-3.jpg" alt="Tatuagem fine line" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/fineline-4.jpg" alt="Tatuagem fine line" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/fineline-5.jpg" alt="Tatuagem fine line" loading="lazy" width="720" height="960">
+              </div>
+              <div class="tat__galeria" id="gal-realismo" role="tabpanel" aria-labelledby="tab-realismo" inert>
+                <img src="assets/tatuagens/realismo-1.jpg" alt="Tatuagem realista" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/realismo-2.jpg" alt="Tatuagem realista" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/realismo-3.jpg" alt="Tatuagem realista" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/realismo-4.jpg" alt="Tatuagem realista" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/realismo-5.jpg" alt="Tatuagem realista" loading="lazy" width="720" height="960">
+              </div>
+              <div class="tat__galeria" id="gal-geek" role="tabpanel" aria-labelledby="tab-geek" inert>
+                <img src="assets/tatuagens/geek-1.jpg" alt="Tatuagem geek" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/geek-2.jpg" alt="Tatuagem geek" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/geek-3.jpg" alt="Tatuagem geek" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/geek-4.jpg" alt="Tatuagem geek" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/geek-5.jpg" alt="Tatuagem geek" loading="lazy" width="720" height="960">
+              </div>
+              <div class="tat__galeria" id="gal-colorido" role="tabpanel" aria-labelledby="tab-colorido" inert>
+                <img src="assets/tatuagens/colorido-1.jpg" alt="Tatuagem colorida" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/colorido-2.jpg" alt="Tatuagem colorida" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/colorido-3.jpg" alt="Tatuagem colorida" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/colorido-4.jpg" alt="Tatuagem colorida" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/colorido-5.jpg" alt="Tatuagem colorida" loading="lazy" width="720" height="960">
+              </div>
+              <div class="tat__galeria" id="gal-homenagem" role="tabpanel" aria-labelledby="tab-homenagem" inert>
+                <img src="assets/tatuagens/homenagem-1.jpg" alt="Tatuagem de homenagem" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/homenagem-2.jpg" alt="Tatuagem de homenagem" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/homenagem-3.jpg" alt="Tatuagem de homenagem" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/homenagem-4.jpg" alt="Tatuagem de homenagem" loading="lazy" width="720" height="960">
+                <img src="assets/tatuagens/homenagem-5.jpg" alt="Tatuagem de homenagem" loading="lazy" width="720" height="960">
+              </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+     </div>
     </section>
 
     <!-- AVALIAÇÕES -->

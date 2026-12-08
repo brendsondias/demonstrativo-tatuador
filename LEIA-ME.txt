@@ -44,8 +44,8 @@ Página pronta para estúdio de tatuagem com um tatuador só. "Nanquim Studio" e
      logo.png                         → logo com fundo transparente (cerca de 472 × 224)
      favicon.png / apple-touch-icon.png → ícone da aba (64 × 64) e do celular (180 × 180)
      tatuador.jpg                     → foto do tatuador (4:5)
-     trabalhos/trabalho-1.jpg ... -4 → 4 trabalhos do tatuador (em pé, 2:3)
-     estilo-fineline.jpg, estilo-realismo.jpg, estilo-geek.jpg, estilo-colorido.jpg, estilo-homenagem.jpg → foto de cada estilo
+     tatuagens/fineline-1.jpg ... homenagem-5.jpg → 5 trabalhos de cada estilo (em pé, 3:4).
+                                      A foto -1 de cada estilo também aparece na seção Estilos.
      fachada.jpg                      → fundo escurecido da seção Tatuador
    Prefira fotos reais e cicatrizadas. Fotos leves (até 200 KB) deixam o site rápido.
 
