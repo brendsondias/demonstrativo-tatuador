@@ -1,0 +1,93 @@
+NANQUIM STUDIO · ESTÚDIO DE TATUAGEM — como usar esta página
+Página pronta para estúdio de tatuagem com um tatuador só. "Nanquim Studio" e "Léo Martins" são nomes de exemplo.
+
+1. ABRIR
+   Os vídeos que andam com a rolagem só funcionam com o site num servidor (não abre direito com dois cliques).
+   Jeito mais fácil: no VS Code, instale a extensão "Live Server", clique com o botão direito no index.html
+   e escolha "Open with Live Server". Depois de publicado na hospedagem funciona normalmente.
+
+2. WHATSAPP, NOME E HORÁRIO (um lugar só)
+   Abra js/main.js. Logo no começo tem o bloco NEGOCIO:
+     nome              → nome do estúdio (vai na mensagem do orçamento)
+     whatsapp          → número de tatuagem, só números, com 55 e DDD (ex.: 5511987654321)
+     whatsappPiercing  → não é usado nesta versão (pode deixar como está)
+     horario           → dias abertos (0 = domingo ... 6 = sábado), hora que abre e que fecha
+   Todos os botões de WhatsApp do site usam esses números sozinhos.
+   As mensagens prontas de cada botão ficam no próprio index.html, no "?text=" dos links.
+
+3. TEXTOS (tudo no index.html)
+   Use Ctrl+F para achar e trocar:
+     "Nanquim"                 → nome do estúdio (título da aba, logo, rodapé, textos)
+     "Sua Cidade" / "Centro"   → cidade e bairro
+     "Av. Exemplo, 1000"       → endereço (aparece no Sobre nós e no rodapé)
+     "(00) 00000-0000"         → telefones escritos no rodapé
+     "seuestudio"              → @ do Instagram do estúdio (navbar, menu, Sobre nós e rodapé)
+     "Léo Martins" → o tatuador (nome, cargo, bio, @ do Instagram, especialidades)
+   Os comentários "TROQUE:" dentro do index.html mostram os pontos que mais precisam de atenção.
+
+4. NÚMEROS QUE SOBEM
+   Qualquer número com data-conta="..." conta de 1 até o valor quando aparece na tela.
+   Para mudar, troque o número nos DOIS lugares: <span data-conta="15">15</span>.
+   Aceita decimal com vírgula: data-conta="4,9".
+
+5. MAPA (Sobre nós)
+   No index.html, procure "sobre__mapa":
+     - no href dos links, coloque o link do estúdio no Google Maps (Compartilhar → Copiar link);
+     - no src do iframe, troque o endereço depois de "q=" (espaço vira %20).
+
+6. AVALIAÇÕES
+   São EXEMPLOS fictícios. Troque pelas avaliações reais do Google do estúdio (nome e texto) antes de publicar.
+   Troque também a nota (4,9) e o número de avaliações (120) no topo e no selo "Ver no Google Maps".
+
+7. FOTOS (pasta assets/)
+   Salve a sua foto com o MESMO nome do arquivo de exemplo e ela entra no lugar:
+     logo.png                         → logo com fundo transparente (cerca de 472 × 224)
+     favicon.png / apple-touch-icon.png → ícone da aba (64 × 64) e do celular (180 × 180)
+     tatuador.jpg                     → foto do tatuador (4:5)
+     trabalhos/trabalho-1.jpg ... -4 → 4 trabalhos do tatuador (em pé, 2:3)
+     estilo-fineline.jpg, estilo-realismo.jpg, estilo-geek.jpg, estilo-colorido.jpg, estilo-homenagem.jpg → foto de cada estilo
+     fachada.jpg                      → fundo escurecido da seção Tatuador
+   Prefira fotos reais e cicatrizadas. Fotos leves (até 200 KB) deixam o site rápido.
+
+8. VÍDEOS QUE ANDAM COM A ROLAGEM
+   São sequências de imagens (quadros), não arquivos de vídeo:
+     assets/video-frames/  → vídeo do topo (160 quadros)
+     assets/quadros-sobre/ → vídeo do Sobre nós (275 quadros, pastas d = computador e m = celular)
+     assets/quadros-orc/   → fundo do "Monte seu pedido" (158 quadros, pastas d e m)
+   Os quadros que vêm aqui são só para demonstração: troque por vídeos do próprio estúdio.
+   Para gerar os quadros de um vídeo .mp4 no Windows (sem instalar nada), use ferramentas/extrair-frames.ps1:
+     powershell -ExecutionPolicy Bypass -File ferramentas\extrair-frames.ps1 -Video meu-video.mp4 -OutDir assets\video-frames -Fps 20 -Width 576 -Height 1024
+   Depois, no index.html, ajuste data-total="..." do canvas com a quantidade de quadros gerados.
+
+9. CORPO 3D DO ORÇAMENTO
+   No "Monte seu pedido", o botão "Marcar no corpo 3D" abre um corpo masculino e feminino para a pessoa girar
+   e tocar nos locais (bíceps, costelas, coxa interna...). Os locais marcados entram sozinhos na mensagem.
+   Os balões de local (Braço, Perna...) também aceitam várias opções de uma vez.
+     js/corpo3d.js      → todo o corpo 3D (só baixa quando a pessoa clica no botão)
+     assets/corpo3d/    → os dois corpos (.glb, cerca de 900 KB cada) e os créditos (CC0, uso livre)
+   Precisa de internet: o Three.js vem de um CDN (o importmap no <head> do index.html).
+   Sem internet ou em navegador antigo o botão avisa e os balões continuam funcionando.
+
+10. CORES E FONTES
+   No começo de css/style.css (bloco :root). A cor de destaque é --vermelho.
+   A cor que o ponteiro ganha em cima de botões e cards é --destaque (procure ".cursor {").
+
+11. REGRAS
+   Deixe nas Dúvidas e no "Antes de marcar" só o que vale para o estúdio (teste com decalque, parcelamento,
+   piercing no local). Mantenha a idade mínima e as regras de biossegurança de acordo com a licença sanitária.
+
+12. PUBLICAR
+   Envie a pasta inteira (menos a pasta ferramentas/) para a hospedagem: Hostinger, Netlify, Vercel, GitHub Pages...
+
+13. FOTOS DE DEMONSTRAÇÃO
+   As fotos de artistas, estilos, trabalhos e fachada vieram do Unsplash (licença Unsplash, uso livre).
+   As pessoas das fotos NÃO são os artistas do estúdio: troque pelas fotos reais antes de publicar.
+   Avaliações, nomes, endereço (Setor Bueno, Goiânia) e números também são fictícios.
+
+14. IDIOMAS (PORTUGUÊS, INGLÊS E ESPANHOL)
+   O botão com a bandeira, no topo, troca o site inteiro de idioma, inclusive o orçamento,
+   o corpo 3D e a mensagem que vai para o WhatsApp (sai no idioma escolhido).
+   Na primeira visita o site abre no idioma do aparelho da pessoa; depois lembra a escolha.
+   Link já num idioma: coloque ?lang=en (inglês), ?lang=es (espanhol) ou ?lang=pt no fim do endereço.
+   As traduções ficam em js/idioma.js, na lista TEXTOS: [português, inglês, espanhol].
+   Mudou um texto no index.html? Mude a linha dele lá também (o português precisa ser igual).

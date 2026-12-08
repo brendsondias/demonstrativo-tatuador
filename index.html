@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nanquim Studio | Tatuagem Fine Line, Realismo e Geek em Goiânia</title>
+  <meta name="description" content="Estúdio privado de tatuagem no Setor Bueno, Goiânia. Fine line, realismo, geek, colorido e homenagem com o tatuador Léo Martins. Nota 4,9 no Google. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- fontes carregam sem travar a primeira pintura da página -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <!-- primeiro quadro do vídeo do topo -->
+  <link rel="preload" as="image" href="assets/video-frames/frame_0001.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- endereço do Three.js, usado só pelo corpo 3D do orçamento (carrega quando a pessoa abre) -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+
+  <canvas class="particulas" aria-hidden="true"></canvas>
+  <div class="progresso" aria-hidden="true"><span id="barraProgresso"></span></div>
+
+  <!-- CABEÇALHO -->
+  <header class="topo" id="topo">
+    <a href="#inicio" class="topo__marca" aria-label="Nanquim Studio, início">
+      <img class="logo" src="assets/logo.png" alt="Nanquim Studio" width="236" height="112">
+    </a>
+
+    <nav class="topo__nav" aria-label="Navegação principal">
+      <a href="#estilos">Estilos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#tatuador">Tatuador</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+
+    <div class="topo__acoes">
+      <a href="https://www.instagram.com/nanquimstudio.gyn/" class="topo__insta" target="_blank" rel="noopener noreferrer" aria-label="Instagram do estúdio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
+      </a>
+      <a href="#orcamento" class="topo__cta">Orçar tattoo</a>
+    </div>
+
+    <button type="button" class="topo__burger" id="btnMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMobile">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu-mobile" id="menuMobile" aria-hidden="true">
+    <nav aria-label="Navegação mobile">
+      <a href="#estilos"><span>01</span>Estilos</a>
+      <a href="#duvidas"><span>02</span>Dúvidas</a>
+      <a href="#sobre"><span>03</span>Sobre nós</a>
+      <a href="#tatuador"><span>04</span>Tatuador</a>
+      <a href="#avaliacoes"><span>05</span>Avaliações</a>
+      <a href="#orcamento"><span>06</span>Orçamento</a>
+      <a href="#contato"><span>07</span>Contato</a>
+      <a class="menu-mobile__insta" href="https://www.instagram.com/nanquimstudio.gyn/" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
+        @nanquimstudio.gyn
+      </a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO: vídeo ligado à rolagem; o conteúdo entra aos 70% do vídeo -->
+    <section class="hero" id="inicio" aria-label="Apresentação">
+     <div class="hero__fixo">
+      <div class="hero__fundo" aria-hidden="true">
+        <canvas id="videoHero" data-pasta="assets/video-frames" data-total="160"></canvas>
+        <div class="hero__vinheta"></div>
+      </div>
+
+      <div class="hero__dica" aria-hidden="true"><span>Role para baixo</span><i></i></div>
+
+      <div class="hero__conteudo container">
+        <p class="kicker hero-item"><span class="ponto"></span>Estúdio de tatuagem · Setor Bueno, Goiânia</p>
+
+        <h1 class="hero__titulo">
+          <span class="linha"><span>Sua história</span></span>
+          <span class="linha"><span>em forma de <span class="vermelho">arte,</span></span></span>
+          <span class="linha"><span class="vazado">na sua pele.</span></span>
+        </h1>
+
+        <p class="hero__sub hero-item">Fine line, realismo, geek, cor e homenagem, do desenho à última sessão com o mesmo tatuador, num estúdio privado onde todo mundo é bem-vindo.</p>
+
+        <div class="hero__acoes hero-item">
+          <a href="#orcamento" class="botao botao--magnetico">
+            Orçar minha tattoo
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M11 5l5 5-5 5"/></svg>
+          </a>
+          <a href="https://www.instagram.com/nanquimstudio.gyn/" target="_blank" rel="noopener noreferrer" class="botao botao--fantasma">Ver portfólio</a>
+        </div>
+
+        <ul class="hero__numeros hero-item" aria-label="Destaques">
+          <li><strong><span data-conta="4,9">4,9</span> <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span>no Google em <span data-conta="187">187</span> avaliações</span></li>
+          <li><strong><span><span data-conta="10">10</span> anos</span></strong><span>de tatuagem</span></li>
+          <li><strong><span data-conta="14">14</span></strong><span>prêmios em convenções</span></li>
+        </ul>
+      </div>
+     </div>
+    </section>
+
+    <!-- FAIXA -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilha">
+        <span>Fine line</span><i></i><span>Realismo</span><i></i><span>Geek</span><i></i><span>Colorido</span><i></i><span>Homenagem</span><i></i><span>Arte autoral</span><i></i>
+        <span>Fine line</span><i></i><span>Realismo</span><i></i><span>Geek</span><i></i><span>Colorido</span><i></i><span>Homenagem</span><i></i><span>Arte autoral</span><i></i>
+      </div>
+    </div>
+
+    <!-- ESTILOS -->
+    <section class="secao" id="estilos" aria-labelledby="t-estilos">
+      <div class="container">
+        <header class="cabeca revelar">
+          <h2 id="t-estilos">O que eu <span class="vermelho">faço de melhor</span></h2>
+        </header>
+
+        <div class="estilos">
+          <ol class="estilos__lista" id="listaEstilos">
+            <li class="estilo" data-img="0">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">01</span>
+                <span class="estilo__nome">Fine line</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Traço fino e delicado para frases, flores, símbolos e desenhos minimalistas.</p>
+                  <img src="assets/estilo-fineline.jpg" alt="Exemplo de tatuagem fine line" loading="lazy" width="600" height="800">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="1">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">02</span>
+                <span class="estilo__nome">Realismo</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Retratos e cenas com profundidade de foto, sombra por sombra.</p>
+                  <img src="assets/estilo-realismo.jpg" alt="Exemplo de tatuagem realista" loading="lazy" width="600" height="800">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="2">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">03</span>
+                <span class="estilo__nome">Geek</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Seu personagem, seu jogo, sua saga. Desenhado por quem também é fã.</p>
+                  <img src="assets/estilo-geek.jpg" alt="Exemplo de tatuagem geek" loading="lazy" width="600" height="800">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="3">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">04</span>
+                <span class="estilo__nome">Colorido</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Cor viva, saturada e que continua bonita depois de cicatrizada.</p>
+                  <img src="assets/estilo-colorido.jpg" alt="Exemplo de tatuagem colorida" loading="lazy" width="600" height="800">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="4">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">05</span>
+                <span class="estilo__nome">Homenagem</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Um nome, uma data, um retrato. Para levar com você quem marcou a sua história.</p>
+                  <img src="assets/estilo-homenagem.jpg" alt="Exemplo de tatuagem de homenagem" loading="lazy" width="600" height="800">
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="estilos__palco" id="palcoEstilos" aria-hidden="true">
+            <img src="assets/estilo-fineline.jpg" alt="" class="ativo">
+            <img src="assets/estilo-realismo.jpg" alt="" loading="lazy">
+            <img src="assets/estilo-geek.jpg" alt="" loading="lazy">
+            <img src="assets/estilo-colorido.jpg" alt="" loading="lazy">
+            <img src="assets/estilo-homenagem.jpg" alt="" loading="lazy">
+            <span class="estilos__selo">Arte do Léo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS (CARDS QUE VIRAM) -->
+    <section class="secao duvidas" id="duvidas" aria-labelledby="t-duvidas">
+      <div class="container">
+        <header class="cabeca revelar">
+          <h2 id="t-duvidas">Vira o card. <span class="vazado">A gente responde.</span></h2>
+        </header>
+
+        <div class="viras">
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>01</em>“Não tenho o desenho pronto.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Tranquilo</em>Manda a ideia, o print do personagem ou uma referência. A arte é criada junto com você.</span>
+          </button>
+          <!-- TROQUE: deixe só as respostas que valem para o seu estúdio -->
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>02</em>“E se não ficar bom em mim?”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Teste antes</em>A gente aplica o decalque na pele e só começa quando você aprovar.</span>
+          </button>
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>03</em>“Tenho medo de infeccionar.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Pode ficar tranquilo</em>Material descartável, biossegurança e tudo dentro das normas da Vigilância Sanitária.</span>
+          </button>
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>04</em>“Tenho receio de não me sentir à vontade.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Aqui é sua casa</em>Estúdio privado, inclusivo e LGBTQ+ friendly. Aqui todo mundo é bem-vindo.</span>
+          </button>
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>05</em>“É minha primeira tattoo.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Relaxa</em>Cada etapa é explicada e a gente acompanha sua cicatrização pelo WhatsApp.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NÓS: vídeo do estúdio ligado à rolagem; cada texto entra numa troca de cenário -->
+    <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+     <div class="sobre__fixo">
+      <div class="sobre__fundo" aria-hidden="true">
+        <canvas id="videoSobre" data-pasta="assets/quadros-sobre" data-total="275"></canvas>
+        <div class="sobre__veu"></div>
+      </div>
+
+      <div class="container sobre__conteudo">
+        <header class="sobre__cabeca sobre-item" data-em="0">
+          <h2 id="t-sobre">O estúdio geek que você <span class="vermelho">estava procurando.</span></h2>
+        </header>
+
+        <ol class="sobre__textos">
+          <!-- recepção -->
+          <li class="sobre-item" data-em="0.08">
+            <span class="sobre__num" aria-hidden="true">01</span>
+            <span class="sobre__rotulo">Quem somos</span>
+            <div class="sobre__corpo"><div>
+              <p>Um estúdio privado, de um tatuador só, com um objetivo: te dar a melhor experiência de tatuagem possível, do primeiro rabisco à cicatrização.</p>
+            </div></div>
+          </li>
+          <!-- quadros e troféus -->
+          <li class="sobre-item" data-em="0.33">
+            <span class="sobre__num" aria-hidden="true">02</span>
+            <span class="sobre__rotulo"><span data-conta="10">10</span> anos de estrada</span>
+            <div class="sobre__corpo"><div>
+              <p>Uma década de tatuagem unindo criatividade, técnica e tecnologia numa arte que fica bonita a vida toda.</p>
+            </div></div>
+          </li>
+          <!-- vitrine de joias e colecionáveis -->
+          <li class="sobre-item" data-em="0.52">
+            <span class="sobre__num" aria-hidden="true">03</span>
+            <span class="sobre__rotulo">Seu lugar</span>
+            <div class="sobre__corpo"><div>
+              <p>Ambiente acolhedor, descontraído e seguro, onde todas as identidades de gênero e orientações sexuais são bem-vindas.</p>
+            </div></div>
+          </li>
+          <!-- escada das máscaras -->
+          <li class="sobre-item" data-em="0.85">
+            <span class="sobre__num" aria-hidden="true">04</span>
+            <span class="sobre__rotulo">Vem pra cá</span>
+            <div class="sobre__corpo"><div>
+              <p>Do seu personagem favorito a uma obra-prima só sua, a Nanquim é o lugar certo.</p>
+              <a class="sobre__mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+T-10+1250+Setor+Bueno+Goi%C3%A2nia+GO" target="_blank" rel="noopener noreferrer" aria-label="Abrir o endereço do estúdio no Google Maps">
+                <iframe src="https://maps.google.com/maps?q=Avenida%20T-10%2C%201250%2C%20Setor%20Bueno%2C%20Goi%C3%A2nia%20-%20GO&amp;z=16&amp;output=embed" title="Mapa com o endereço do estúdio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe>
+                <span class="sobre__mapa-selo">Av. T-10, 1250 · Setor Bueno · Goiânia</span>
+              </a>
+              <div class="sobre__links">
+                <a class="botao botao--cheio" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+T-10+1250+Setor+Bueno+Goi%C3%A2nia+GO" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                  Como chegar
+                </a>
+                <a class="botao botao--fantasma" href="https://www.instagram.com/nanquimstudio.gyn/" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
+                  Instagram
+                </a>
+              </div>
+            </div></div>
+          </li>
+        </ol>
+      </div>
+     </div>
+    </section>
+
+    <!-- TATUADOR (um só artista: no PC o painel já fica aberto ao lado do card) -->
+    <section class="secao equipe" id="tatuador" aria-labelledby="t-equipe">
+      <img src="assets/fachada.jpg" alt="" class="equipe__fundo" loading="lazy" aria-hidden="true">
+      <div class="container">
+        <header class="cabeca revelar">
+          <h2 id="t-equipe">Quem vai <span class="vermelho">cuidar de você</span></h2>
+        </header>
+
+        <div class="equipe__grid solo">
+          <article class="pessoa revelar">
+            <div class="pessoa__foto"><img src="assets/tatuador.jpg" alt="Léo Martins no estúdio" loading="lazy" width="356" height="458"></div>
+            <div class="pessoa__info">
+              <p class="pessoa__cargo">Tatuador e fundador</p>
+              <h3>Léo Martins</h3>
+              <p><span data-conta="10">10</span> anos de tatuagem, do traço fino ao realismo. Premiado <span data-conta="14">14</span> vezes em convenções e atende cada cliente do começo ao fim.</p>
+              <div class="pessoa__links">
+                <a href="https://www.instagram.com/leo.martins.ink/" target="_blank" rel="noopener noreferrer">@leo.martins.ink</a>
+                <a href="https://wa.me/NUMERO?text=Ol%C3%A1%2C%20L%C3%A9o!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TROQUE: especialidades e fotos do tatuador -->
+          <div class="equipe__detalhe" aria-hidden="true">
+            <div class="detalhe" data-artista="0">
+              <div class="detalhe__esp">
+                <p class="detalhe__rotulo">Especialidades</p>
+                <ul>
+                  <li><b>01</b>Fine line</li>
+                  <li><b>02</b>Realismo</li>
+                  <li><b>03</b>Geek, anime e games</li>
+                  <li><b>04</b>Tattoo colorida</li>
+                  <li><b>05</b>Homenagens e retratos</li>
+                </ul>
+                <div class="detalhe__botoes">
+                  <a class="botao botao--cheio" href="https://www.instagram.com/leo.martins.ink/" target="_blank" rel="noopener noreferrer" tabindex="-1">Ver mais no Instagram</a>
+                  <a class="botao botao--fantasma" href="https://wa.me/NUMERO?text=Ol%C3%A1%2C%20L%C3%A9o!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer" tabindex="-1">Chamar no WhatsApp</a>
+                </div>
+              </div>
+              <div class="detalhe__fotos">
+                <img src="assets/trabalhos/trabalho-1.jpg" alt="Trabalho 1 do Léo Martins" loading="lazy" width="600" height="900">
+                <img src="assets/trabalhos/trabalho-2.jpg" alt="Trabalho 2 do Léo Martins" loading="lazy" width="600" height="900">
+                <img src="assets/trabalhos/trabalho-3.jpg" alt="Trabalho 3 do Léo Martins" loading="lazy" width="600" height="900">
+                <img src="assets/trabalhos/trabalho-4.jpg" alt="Trabalho 4 do Léo Martins" loading="lazy" width="600" height="900">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="secao depo" id="avaliacoes" aria-labelledby="t-depo">
+      <div class="container">
+        <header class="cabeca cabeca--linha revelar">
+          <div>
+            <h2 id="t-depo">Quem faz a primeira, <span class="vazado">volta.</span></h2>
+          </div>
+          <a class="nota-google" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+T-10+1250+Setor+Bueno+Goi%C3%A2nia+GO" target="_blank" rel="noopener noreferrer" aria-label="Nota 4,9 em 187 avaliações no Google. Ver no Google Maps">
+            <span class="nota-google__num" data-conta="4,9">4,9</span>
+            <span class="nota-google__lado">
+              <span class="nota-google__estrelas" aria-hidden="true">★★★★★</span>
+              <span class="nota-google__qtd"><b data-conta="187">187</b> avaliações no Google</span>
+              <span class="nota-google__ver">Ver no Google Maps <i aria-hidden="true">→</i></span>
+            </span>
+          </a>
+        </header>
+      </div>
+
+      <!-- Avaliações FICTÍCIAS de demonstração. Troque pelas avaliações reais do Google do estúdio antes de publicar.
+           Cada fileira pode ter quantos cards quiser; use a classe depo__card--longo nos textos grandes. -->
+      <div class="depo__faixa">
+        <div class="depo__trilha">
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Cheguei tremendo e o Léo foi de uma calma absurda. Saí com a rosa em fine line do jeitinho que eu queria e já marquei a próxima.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">GM</span><span>Gabriela M.<small>Primeira tattoo, fine line</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Fiz uma frase em fine line no pulso. Traço fininho e reto, tudo descartável aberto na minha frente e ele explicou o pós direitinho.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">IC</span><span>Isabela C.<small>Frase no pulso</small></span></figcaption>
+          </figure>
+          <figure class="depo__card depo__card--longo">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Fechei o braço inteiro com o Léo em cinco sessões. Ele redesenhou a composição duas vezes até encaixar certinho no músculo, e cada sessão começava no horário. Cicatrizou muito bem e o preto e cinza continua com contraste depois de um ano. Melhor estúdio de Goiânia, sem exagero.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">RA</span><span>Rodrigo A.<small>Fechamento de braço</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Cor forte, traço limpo e o estúdio é lindo. Estacionamento fácil ali no Bueno.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">NS</span><span>Natália S.</span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Mandei a ideia num sábado e no mesmo dia já tinha orçamento e data pelo WhatsApp.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">V</span><span>Vinícius<small>Tattoo no antebraço</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Levei um print do Zoro e o Léo criou uma arte só minha. Ficou insano!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">MH</span><span>Matheus H.<small>Tattoo geek</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <!-- segunda fileira, no sentido contrário, com outras avaliações -->
+      <div class="depo__faixa depo__faixa--volta">
+        <div class="depo__trilha">
+          <figure class="depo__card depo__card--longo">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Tatuei a data e a letra da minha mãe, tirada de um bilhete antigo. O Léo ouviu a história com calma, ajustou cada detalhe comigo e uma semana depois mandou mensagem perguntando como estava a cicatrização. Atendimento que não se encontra fácil.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">LF</span><span>Letícia F.<small>Homenagem à mãe</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Lugar acolhedor, atendimento respeitoso e café bom enquanto espera. Me senti em casa.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">AB</span><span>Amanda B.</span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Já são quatro tattoos coloridas com o Léo e a cor continua viva em todas.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">FR</span><span>Felipe R.<small>4 tattoos no estúdio</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Retrato do meu avô com o Léo. Minha família inteira chorou quando viu. Parece foto.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">LC</span><span>Lucas C.<small>Homenagem em realismo</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Pontuais, organizados e muito cuidadosos com a higiene. Nota dez do começo ao fim.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">JS</span><span>Juliana S.</span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Vim de Anápolis só para tatuar aqui e valeu cada quilômetro. Obrigada pelo carinho!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">C</span><span>Carolina<small>Primeira tattoo</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO INTERATIVO -->
+    <section class="orc" id="orcamento" aria-labelledby="t-orc">
+     <div class="orc__palco">
+      <div class="orc__fundo" aria-hidden="true">
+        <canvas id="videoOrc" data-pasta="assets/quadros-orc" data-total="158"></canvas>
+        <div class="orc__veu"></div>
+      </div>
+      <div class="container orc__grid">
+        <header class="cabeca orc-item" data-em="0">
+          <h2 id="t-orc">Monte seu pedido <span class="vermelho">em 3 toques</span></h2>
+          <p class="cabeca__apoio">Escolha as opções, confira a mensagem e envie no WhatsApp. Sem compromisso.</p>
+        </header>
+
+        <form class="orc__form" id="formOrc" onsubmit="return false">
+          <div class="orc__progresso" aria-live="polite">
+            <div class="orc__barra" aria-hidden="true"><span id="orcBarra"></span></div>
+            <p id="orcPasso"><b>0</b> de 3 escolhidos</p>
+          </div>
+          <fieldset>
+            <legend><span>1</span>Estilo</legend>
+            <div class="chips" data-campo="estilo">
+              <button type="button" class="chip">Fine line</button>
+              <button type="button" class="chip">Realismo</button>
+              <button type="button" class="chip">Geek</button>
+              <button type="button" class="chip">Colorido</button>
+              <button type="button" class="chip">Homenagem</button>
+              <button type="button" class="chip">Ainda não sei</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span>2</span>Local do corpo</legend>
+            <div class="chips" data-campo="local">
+              <button type="button" class="corpo3d-abrir" id="abrirCorpo3d">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M8 8h8l-1 6h-6zM9.5 14 9 22M14.5 14l.5 8M8 8l-3 6M16 8l3 6"/></svg>
+                <span class="corpo3d-abrir__txt">Marcar no corpo 3D</span>
+              </button>
+              <button type="button" class="chip">Braço</button>
+              <button type="button" class="chip">Antebraço</button>
+              <button type="button" class="chip">Perna</button>
+              <button type="button" class="chip">Costas</button>
+              <button type="button" class="chip">Costela</button>
+              <button type="button" class="chip">Mão</button>
+              <button type="button" class="chip">Outro</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span>3</span>Tamanho</legend>
+            <div class="chips" data-campo="tamanho">
+              <button type="button" class="chip">Pequena (até 7 cm)</button>
+              <button type="button" class="chip">Média (8 a 15 cm)</button>
+              <button type="button" class="chip">Grande (15 cm ou mais)</button>
+            </div>
+          </fieldset>
+          <div class="orc__preview">
+            <p class="orc__preview-rotulo">Sua mensagem</p>
+            <p id="previewMsg" data-sem-traducao>Olá, Nanquim Studio! Quero orçar uma tattoo.</p>
+          </div>
+
+          <a href="https://wa.me/NUMERO" target="_blank" rel="noopener noreferrer" class="botao botao--cheio" id="btnEnviarOrc">
+            Enviar no WhatsApp
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg>
+          </a>
+          <p class="orc__nota">Tem o print do personagem salvo no celular? Manda junto na conversa.</p>
+        </form>
+      </div>
+     </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="secao faq" aria-labelledby="t-faq">
+      <div class="container faq__grid">
+        <header class="cabeca revelar">
+          <h2 id="t-faq">Antes de <span class="vazado">marcar</span></h2>
+        </header>
+        <div class="faq__lista revelar">
+          <details open>
+            <summary>Quanto custa uma tatuagem?</summary>
+            <p>Depende do tamanho, do estilo e do local do corpo. O orçamento pelo WhatsApp é rápido e sem compromisso.</p>
+          </details>
+          <!-- TROQUE: formas de pagamento do estúdio -->
+          <details>
+            <summary>Vocês parcelam?</summary>
+            <p>As formas de pagamento são combinadas junto com o orçamento, pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Faz tatuagem de homenagem com retrato?</summary>
+            <p>Sim. Pode mandar a foto, a data ou a letra da pessoa e a arte é montada com você, com todo o cuidado.</p>
+          </details>
+          <details>
+            <summary>Preciso levar o desenho?</summary>
+            <p>Não. Uma ideia já basta, a arte é criada com você.</p>
+          </details>
+          <details>
+            <summary>Vocês tatuam personagens de anime, jogo e HQ?</summary>
+            <p>É uma das minhas especialidades. Fala qual é o seu.</p>
+          </details>
+          <details>
+            <summary>Preciso agendar?</summary>
+            <p>Sim. O estúdio é privado e atende só com hora marcada.</p>
+          </details>
+          <details>
+            <summary>O estúdio é um lugar seguro para mim?</summary>
+            <p>Sim. Somos um espaço inclusivo, onde todas as identidades de gênero e orientações sexuais são bem-vindas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape" id="contato" aria-label="Contato, endereço e horário">
+      <div class="container">
+        <div class="rodape__grid">
+          <div>
+            <p class="indice">Horário</p>
+            <p class="status" id="statusAberto"><span class="ponto"></span><span>Confira o horário</span></p>
+            <ul class="horarios">
+              <li><span>Terça a sábado</span><strong>13h30 às 18h30</strong></li>
+              <li><span>Domingo e segunda</span><strong>Fechado</strong></li>
+            </ul>
+          </div>
+          <div>
+            <p class="indice">Endereço</p>
+            <address>Av. T-10, 1250, Sala 3<br>Setor Bueno, Goiânia - GO, 74223-060</address>
+            <a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+T-10+1250+Setor+Bueno+Goi%C3%A2nia+GO" target="_blank" rel="noopener noreferrer">Abrir no Maps →</a>
+          </div>
+          <div>
+            <p class="indice">Contato</p>
+            <ul class="contatos">
+              <li><span>WhatsApp</span><a href="https://wa.me/NUMERO" target="_blank" rel="noopener noreferrer">(62) 99161-6072</a></li>
+              <li><span>Instagram</span><a href="https://www.instagram.com/nanquimstudio.gyn/" target="_blank" rel="noopener noreferrer">@nanquimstudio.gyn</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rodape__base">
+          <p>© <span id="ano">2026</span> Nanquim Studio</p>
+          <a href="#inicio">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <a href="https://wa.me/NUMERO?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer" class="zap" aria-label="Chamar no WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg>
+  </a>
+
+  <div class="luz apagada" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__anel"><span class="cursor__texto"></span></span>
+    <span class="cursor__ponto"></span>
+  </div>
+
+  <script src="js/idioma.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
