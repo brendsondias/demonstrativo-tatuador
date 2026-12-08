@@ -676,7 +676,7 @@ const NEGOCIO = {
     const temas = $$('.tat__tema', tat);
     const galerias = $$('.tat__galeria', tat);
     const pcTat = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1001px)');
-    const TRECHO = 0.6;                      // quanto de tela rolar para cada estilo
+    const TRECHO = 0.28;                     // quanto de tela rolar para cada estilo (menor = passa mais rápido)
     const SEGMENTOS = temas.length + 1;      // 1 trecho com o resumo + 1 por estilo
     let atual = -1, mouseDentro = false, abertoRolagem = false, segAtual = -2;
     let secTopo = 0, secH = 0;
